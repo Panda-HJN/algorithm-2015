@@ -12,7 +12,9 @@
       "Bash(npm run dev:*)",
       "Bash(rm:*)",
       "Bash(mv:*)",
-      "Bash(touch:*)"
+      "Bash(touch:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run commit-case:*)"
     ],
     "deny": []
   }

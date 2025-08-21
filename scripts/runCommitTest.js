@@ -25,7 +25,8 @@ function runCommitTests(problemDir, solutionFile) {
     }
 
     // Run commit tests directly without changing directory
-    const command = `node "${commitCasesFile}"`;
+    const absoluteCommitCasesFile = path.resolve(commitCasesFile);
+    const command = `node "${absoluteCommitCasesFile}"`;
     
     console.log(`🔍 Running commit tests for: ${solutionFile}`);
     console.log(`📁 Problem directory: ${problemDir}`);

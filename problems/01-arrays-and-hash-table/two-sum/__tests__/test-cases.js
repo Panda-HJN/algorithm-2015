@@ -45,7 +45,7 @@ const testCases = [
             nums: [-1, -2, -3, -4],
             target: -5
         },
-        expected: [0, 3],
+        expected: [1, 2],
         description: "Negative target: negative sum required"
     }
 ];

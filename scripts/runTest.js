@@ -17,7 +17,7 @@ function getProblemDir(solutionPath) {
 
 // Function to load and run test cases
 function runProblemTests(problemDir, solutionFile) {
-    const testCasesFile = path.join(problemDir, '__tests__', 'test-cases.js');
+    const testCasesFile = path.join(problemDir, '__tests__', 'test-helper.js');
     
     if (!fs.existsSync(testCasesFile)) {
         console.error(`❌ Test cases file not found: ${testCasesFile}`);
@@ -25,7 +25,8 @@ function runProblemTests(problemDir, solutionFile) {
     }
 
     // Run test cases directly without changing directory
-    const command = `node "${testCasesFile}"`;
+    const absoluteTestCasesFile = path.resolve(testCasesFile);
+    const command = `node "${absoluteTestCasesFile}"`;
     
     console.log(`🧪 Running tests for: ${solutionFile}`);
     console.log(`📁 Problem directory: ${problemDir}`);

@@ -48,6 +48,198 @@ neetcode/
 
 - `.claude/settings.local.json` - Claude Code configuration with permissions for find and ls commands
 
+## 题目初始化指南 (Problem Initialization Guide)
+
+### 概述
+当为项目添加新的算法题目时，必须遵循本指南以确保项目的一致性和可维护性。本指南专门为 Claude Code 和 AI 辅助编程设计。
+
+### 题目初始化步骤
+
+#### 1. 创建题目目录结构
+```bash
+# 进入 problems 目录
+cd problems
+
+# 创建分类目录（如果不存在）
+mkdir -p [category]
+
+# 创建题目目录
+mkdir -p [category]/[problem-name]
+cd [category]/[problem-name]
+```
+
+#### 2. 创建题目描述文件 (problem.md)
+创建包含中英文双语描述的题目文件，格式如下：
+```markdown
+# [英文题目名称]
+
+## 中文描述
+[详细的中文题目描述]
+
+## 英文描述
+[原始的英文题目描述]
+
+## 题目链接
+[LeetCode 或其他平台的题目链接]
+
+## 示例
+### 示例 1
+**输入：** [输入数据]
+**输出：** [期望输出]
+**解释：** [解释说明]
+
+### 示例 2
+**输入：** [输入数据]
+**输出：** [期望输出]
+**解释：** [解释说明]
+
+## 约束条件
+[题目约束条件]
+
+## 提示
+[解题提示]
+```
+
+#### 3. 创建 TypeScript 题解文件 (solution.ts)
+```typescript
+/**
+ * [英文题目名称]
+ * 
+ * [中文题目描述]
+ */
+
+/**
+ * 解决方案函数
+ * @param [参数名] - [参数描述]
+ * @returns [返回值描述]
+ */
+function functionName([参数]): [返回类型] {
+    // 实现算法逻辑
+    return result;
+}
+
+export default functionName;
+```
+
+#### 4. 创建测试辅助文件 (__tests__/test-helper.js)
+```javascript
+/**
+ * [题目名称] Test Helper
+ */
+
+function getSolution() {
+    try {
+        const solutionModule = require('./solution.js');
+        return solutionModule.default || solutionModule.[函数名];
+    } catch (error) {
+        console.error('Could not load solution:', error.message);
+        return null;
+    }
+}
+
+function getTestCases() {
+    return [
+        {
+            name: "Example 1 - 基本测试用例",
+            input: {
+                // 根据函数参数构造输入
+            },
+            expected: // 期望结果
+        }
+        // ... 添加更多测试用例
+    ];
+}
+
+function runTests() {
+    const solution = getSolution();
+    if (!solution) {
+        console.error('No solution found. Please implement the solution.');
+        return false;
+    }
+
+    const testCases = getTestCases();
+    let passed = 0;
+    let failed = 0;
+
+    console.log(`🧪 Running [题目名称] Tests...\n`);
+
+    for (const testCase of testCases) {
+        try {
+            const result = solution(testCase.input);
+            
+            if (result === testCase.expected) {
+                console.log(`✅ ${testCase.name}`);
+                passed++;
+            } else {
+                console.log(`❌ ${testCase.name}`);
+                console.log(`   Input: ${JSON.stringify(testCase.input)}`);
+                console.log(`   Expected: ${testCase.expected}`);
+                console.log(`   Received: ${result}`);
+                failed++;
+            }
+        } catch (error) {
+            console.log(`❌ ${testCase.name} - Error: ${error.message}`);
+            failed++;
+        }
+    }
+
+    console.log(`\nTest Results: ${passed} passed, ${failed} failed`);
+    return failed === 0;
+}
+
+module.exports = { getSolution, getTestCases, runTests };
+
+if (require.main === module) {
+    runTests();
+}
+```
+
+#### 5. 编译 TypeScript 并测试
+```bash
+# 编译 TypeScript
+npx tsc solution.ts --target es2020 --module commonjs --esModuleInterop --lib es2020 --outDir __tests__
+
+# 运行测试
+npm run test-case "problems/[category]/[problem-name]/solution.ts"
+```
+
+### 项目结构要求
+每个题目必须遵循以下结构：
+```
+problems/[category]/[problem-name]/
+├── problem.md                    # 题目描述文件
+├── solution.ts                   # TypeScript 题解文件
+├── __tests__/                    # 测试目录
+│   ├── test-helper.js           # 测试辅助文件（必须）
+│   ├── solution.js              # 编译后的 JavaScript 文件
+│   └── test-cases.js            # 可选：额外测试用例
+└── commit-cases.ts              # 可选：commit 测试用例
+```
+
+### 测试用例设计原则
+1. **覆盖基本功能**: 典型的输入和期望输出
+2. **边界条件测试**: 最小值、最大值、空值等
+3. **错误处理测试**: 无效输入、异常情况
+4. **题目特定测试**: 根据题目特点设计针对性测试
+
+### 常见问题解决方案
+- **TypeScript 编译失败**: 使用 `--outDir` 替代 `--outFile`
+- **测试找不到 solution.js**: 确保已编译 TypeScript
+- **测试用例不完整**: 参考现有题目的测试用例设计
+
+### 最佳实践
+1. 命名规范统一（目录名小写，函数名驼峰）
+2. 测试用例要有清晰的名称和描述
+3. TypeScript 代码要使用明确的类型定义
+4. 保持简洁清晰的代码结构
+
+### 参考文档
+详细初始化指南请参考：`INITIALIZATION_GUIDE.md`
+
+---
+
+**注意**: 本指南专门为 Claude Code 和 AI 辅助编程设计，旨在确保项目的一致性和可维护性。请严格按照指南进行操作。
+
 ## 错题分析规则 (Error Analysis Rules)
 
 ### 基本原则
