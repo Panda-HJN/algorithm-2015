@@ -1,12 +1,10 @@
 # Group Anagrams
 
-## 问题描述
+## 问题描述 / Problem Description
 
 Given an array of strings strs, group the anagrams together. You can return the answer in any order.
 
-## English Description
-
-Given an array of strings strs, group the anagrams together. You can return the answer in any order.
+给定一个字符串数组 strs，将字母异位词组合在一起。可以按任意顺序返回答案。
 
 ## 示例
 

@@ -17,22 +17,22 @@ function getProblemDir(solutionPath) {
 
 // Function to load and run commit test cases
 function runCommitTests(problemDir, solutionFile) {
-    const commitCasesFile = path.join(problemDir, 'commit-cases.ts');
+    const commitCasesFile = path.join(problemDir, '__tests__', 'commit-cases.js');
     
     if (!fs.existsSync(commitCasesFile)) {
         console.error(`❌ Commit test cases file not found: ${commitCasesFile}`);
         return false;
     }
 
-    // Change to the problem directory and run commit tests
-    const command = `cd "${problemDir}" && npx ts-node "${commitCasesFile}"`;
+    // Run commit tests directly without changing directory
+    const command = `node "${commitCasesFile}"`;
     
     console.log(`🔍 Running commit tests for: ${solutionFile}`);
     console.log(`📁 Problem directory: ${problemDir}`);
     console.log(`📋 Commit test cases: ${commitCasesFile}`);
     console.log('');
     
-    exec(command, (error, stdout, stderr) => {
+    exec(command, { cwd: problemDir }, (error, stdout, stderr) => {
         if (error) {
             console.error(`❌ Error running commit tests: ${error.message}`);
             if (stderr) {
@@ -51,7 +51,7 @@ function runCommitTests(problemDir, solutionFile) {
 
 // Function to generate failure report
 function generateFailureReport(problemDir, failedTests) {
-    const reportFile = path.join(problemDir, 'failure-report.md');
+    const reportFile = path.join(problemDir, '__tests__', 'failure-report.md');
     const timestamp = new Date().toISOString();
     
     const reportContent = `# Failure Report - ${timestamp}

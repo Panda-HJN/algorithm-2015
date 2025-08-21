@@ -17,22 +17,22 @@ function getProblemDir(solutionPath) {
 
 // Function to load and run test cases
 function runProblemTests(problemDir, solutionFile) {
-    const testCasesFile = path.join(problemDir, 'test-cases.ts');
+    const testCasesFile = path.join(problemDir, '__tests__', 'test-cases.js');
     
     if (!fs.existsSync(testCasesFile)) {
         console.error(`❌ Test cases file not found: ${testCasesFile}`);
         return false;
     }
 
-    // Change to the problem directory and run test cases
-    const command = `cd "${problemDir}" && npx ts-node "${testCasesFile}"`;
+    // Run test cases directly without changing directory
+    const command = `node "${testCasesFile}"`;
     
     console.log(`🧪 Running tests for: ${solutionFile}`);
     console.log(`📁 Problem directory: ${problemDir}`);
     console.log(`📋 Test cases: ${testCasesFile}`);
     console.log('');
     
-    exec(command, (error, stdout, stderr) => {
+    exec(command, { cwd: problemDir }, (error, stdout, stderr) => {
         if (error) {
             console.error(`❌ Error running tests: ${error.message}`);
             if (stderr) {

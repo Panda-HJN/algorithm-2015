@@ -5,18 +5,9 @@
  * These cases cover various scenarios including edge cases and complex situations.
  */
 
-import twoSum from './solution';
+const { getSolution } = require('./test-helper');
 
-interface TestCase {
-    input: {
-        nums: number[];
-        target: number;
-    };
-    expected: number[];
-    description: string;
-}
-
-const commitTestCases: TestCase[] = [
+const commitTestCases = [
     // Basic cases
     {
         input: {
@@ -153,16 +144,18 @@ const commitTestCases: TestCase[] = [
 /**
  * Run commit test cases for final validation
  */
-function runCommitTests() {
+async function runCommitTests() {
     console.log('🔍 Running Two Sum Commit Test Cases...\n');
     
-    const failedTests: TestCase[] = [];
-    
-    for (let i = 0; i < commitTestCases.length; i++) {
-        const testCase = commitTestCases[i];
+    try {
+        const twoSum = await getSolution();
+        const failedTests = [];
         
-        try {
-            const result = twoSum(testCase.input.nums, testCase.input.target);
+        for (let i = 0; i < commitTestCases.length; i++) {
+            const testCase = commitTestCases[i];
+            
+            try {
+                const result = twoSum(testCase.input.nums, testCase.input.target);
             const sortedResult = result.sort((a, b) => a - b);
             const sortedExpected = testCase.expected.sort((a, b) => a - b);
             
@@ -179,7 +172,7 @@ function runCommitTests() {
         } catch (error) {
             console.log(`❌ Test ${i + 1}: ${testCase.description}`);
             console.log(`   Input: nums = [${testCase.input.nums.join(', ')}], target = ${testCase.input.target}`);
-            console.log(`   Error: ${(error as Error).message}\n`);
+            console.log(`   Error: ${error.message}\n`);
             failedTests.push(testCase);
         }
     }
@@ -202,11 +195,15 @@ function runCommitTests() {
         console.log('⚠️  Some tests failed. Please review and fix your solution.');
         return false;
     }
+    } catch (error) {
+        console.error('❌ Error loading solution:', error.message);
+        return false;
+    }
 }
 
 // Run tests if this file is executed directly
 if (require.main === module) {
-    runCommitTests();
+    runCommitTests().catch(console.error);
 }
 
-export { commitTestCases, runCommitTests };
+module.exports = { commitTestCases, runCommitTests };

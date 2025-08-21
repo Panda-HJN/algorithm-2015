@@ -1,12 +1,10 @@
 # Contains Duplicate
 
-## 问题描述
+## 问题描述 / Problem Description
 
 Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
 
-## English Description
-
-Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+给定一个整数数组 nums，如果数组中存在至少一个值出现两次或更多次，则返回 true；如果每个元素都是唯一的，则返回 false。
 
 ## 示例
 

@@ -7,7 +7,7 @@
     "test-case": "node scripts/runTest.js",
     "commit-case": "node scripts/runCommitTest.js",
     "build": "tsc",
-    "dev": "ts-node scripts/dev.ts",
+    "dev": "node scripts/dev.js",
     "lint": "eslint problems/**/*.ts",
     "lint:fix": "eslint problems/**/*.ts --fix",
     "type-check": "tsc --noEmit"
