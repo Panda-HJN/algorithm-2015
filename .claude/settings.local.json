@@ -14,7 +14,10 @@
       "Bash(mv:*)",
       "Bash(touch:*)",
       "Bash(npx tsc:*)",
-      "Bash(npm run commit-case:*)"
+      "Bash(npm run commit-case:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git config:*)"
     ],
     "deny": []
   }
